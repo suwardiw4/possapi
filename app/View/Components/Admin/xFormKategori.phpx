@@ -1,0 +1,44 @@
+<?php
+
+namespace App\View\Components\Kategori;
+
+use App\Models\Kategori;
+use Closure;
+use Illuminate\Contracts\View\View;
+use Illuminate\View\Component;
+
+class FormKategori extends Component
+{
+    /**
+     * Create a new component instance.
+     */
+    // public $idx = '';
+    public $nama_kategori = "", $deskripsi = "";
+    public $vjudul;
+    public $vjudulForm;
+    public $idx='';
+    public $data;
+
+    public function __construct($idx = null)
+    {
+        //
+        if ($idx) {
+            $kategori            = Kategori::find($idx);
+            $this->data          = $kategori;
+            $this->idx           = $kategori->id;
+            // $this->nama_kategori = $kategori->nama_kategori;
+            // $this->deskripsi     = $kategori->deskripsi;
+        } else {
+        }
+        $this->vjudul = $idx ? 'Edit' : 'Tambah Data';
+        $this->vjudulForm = $idx ? 'Form Edit Kategori' : 'Form Kategori Baru';
+    }
+
+    /**
+     * Get the view / contents that represent the component.
+     */
+    public function render(): View|Closure|string
+    {
+        return view('components.kategori.form-kategori');
+    }
+}
